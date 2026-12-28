@@ -43,6 +43,10 @@ class Readiness {
 			$issues[] = 'Conversational Forms is off for this form or its page is not published, so sign-in links have nowhere to go.';
 		}
 
+		if ( ! Gpasc::available() ) {
+			$issues[] = 'GP Advanced Save & Continue is not running. It is a Gravity Wiz Perk, so it also needs the Spellbook (or Gravity Perks) plugin active. Without it nothing is saved and no resume email is sent.';
+		}
+
 		$gpasc = (array) rgar( $form, 'gp-advanced-save-and-continue' );
 
 		if ( '1' !== rgar( $gpasc, 'auto_save_and_load_enabled' ) || ! rgars( $form, 'save/enabled' ) ) {

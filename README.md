@@ -19,7 +19,7 @@ The emailed keys are 32 random bytes; the database stores their SHA-256 hashes. 
 ## Requirements
 
 - Gravity Forms with Conversational Forms
-- GP Advanced Save & Continue, with auto-save on for the form
+- GP Advanced Save & Continue, with auto-save on for the form. It's a Gravity Wiz Perk, so it also needs Gravity Wiz's Spellbook (or Gravity Perks) plugin active.
 - Gravity Forms Zero Spam, enabled on the form
 
 ## Setup on a site
