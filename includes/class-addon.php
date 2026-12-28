@@ -50,7 +50,7 @@ class Addon extends \GFAddOn {
 						'name'    => 'enabled',
 						'type'    => 'toggle',
 						'label'   => esc_html__( 'Enable for this form', 'en-application-resume' ),
-						'tooltip' => esc_html__( 'Turning this on (and saving) also turns on "Disable Sharing Drafts" and "Hide Save and Continue Link" in this form\'s Advanced Save & Continue settings. Turning it off leaves those settings as they are.', 'en-application-resume' ),
+						'tooltip' => esc_html__( 'Turning this on (and saving) also turns on "Disable Sharing Drafts" and "Hide Save and Continue Link" in this form\'s Advanced Save & Continue settings. It also turns off the "save your progress?" prompt for this form, since visitors who decline would get no resume email. Turning it off leaves the two settings as they are.', 'en-application-resume' ),
 					),
 					array(
 						'name'          => 'email_field',

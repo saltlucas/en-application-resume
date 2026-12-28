@@ -27,7 +27,7 @@ The emailed keys are 32 random bytes; the database stores their SHA-256 hashes. 
 1. Install the plugin folder as `wp-content/plugins/en-application-resume/` and activate it.
 2. Go to **Settings > Permalinks** and click Save once, so `/continue-application/` works.
 3. For each form: **Form Settings > Application Resume**
-   - Turn on **Enable for this form**. Saving also turns on "Disable Sharing Drafts" and "Hide Save and Continue Link" in Advanced Save & Continue.
+   - Turn on **Enable for this form**. Saving also turns on "Disable Sharing Drafts" and "Hide Save and Continue Link" in Advanced Save & Continue. While it's on, the plugin also turns off Advanced Save & Continue's "save your progress?" prompt for that form (there's no setting for it, only a filter).
    - **Email field:** the email question.
    - **Name used in emails:** what applicants see, e.g. "Nanny application". The internal form title is never used.
    - **Reply-to email:** where replies to the resume emails go.

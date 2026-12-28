@@ -2,8 +2,8 @@
 /**
  * Submission, expiry, and the "Not you?" link.
  *
- * This plugin deliberately does not override any GPASC or Gravity Forms setting. Required settings are
- * checked by Readiness and reported in wp-admin instead.
+ * This plugin doesn't override GPASC or Gravity Forms settings; Readiness checks them and reports in wp-admin.
+ * The one exception is the visitor prompt, which has no setting, only a filter.
  */
 
 namespace EN_Resume;
@@ -21,10 +21,26 @@ class Lifecycle {
 		add_action( 'gform_after_submission', array( __CLASS__, 'after_submission' ), 10, 2 );
 		add_action( Plugin::CRON_HOOK, array( __CLASS__, 'daily' ) );
 
+		add_filter( 'gpasc_visitor_prompt_enabled', array( __CLASS__, 'no_visitor_prompt' ), 20, 2 );
 		add_filter( 'gform_get_form_filter', array( __CLASS__, 'flag_not_you' ), 20, 2 );
 		add_action( 'wp_footer', array( __CLASS__, 'print_not_you' ) );
 		add_action( 'admin_post_nopriv_' . self::NOT_YOU_ACTION, array( __CLASS__, 'handle_not_you' ) );
 		add_action( 'admin_post_' . self::NOT_YOU_ACTION, array( __CLASS__, 'handle_not_you' ) );
+	}
+
+	/**
+	 * Turns off Advanced Save & Continue's "save your progress?" prompt on forms where this is on.
+	 *
+	 * Advanced Save & Continue shows the prompt on every auto-save form and has no setting for it, only
+	 * this filter. Visitors who decline get no auto-save, so no draft and no resume email.
+	 *
+	 * @param bool  $enabled
+	 * @param array $form
+	 *
+	 * @return bool
+	 */
+	public static function no_visitor_prompt( $enabled, $form ) {
+		return Plugin::is_enabled( (int) rgar( $form, 'id' ) ) ? false : $enabled;
 	}
 
 	/**
