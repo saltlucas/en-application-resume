@@ -21,6 +21,9 @@ class Lifecycle {
 		add_action( 'gform_after_submission', array( __CLASS__, 'after_submission' ), 10, 2 );
 		add_action( Plugin::CRON_HOOK, array( __CLASS__, 'daily' ) );
 
+		// Priority 0: before Advanced Save & Continue reads the posted draft token (it hooks at 1).
+		add_filter( 'gform_pre_process', array( __CLASS__, 'guard_draft_token' ), 0 );
+
 		add_filter( 'gpasc_visitor_prompt_enabled', array( __CLASS__, 'no_visitor_prompt' ), 20, 2 );
 		add_filter( 'gform_get_form_filter', array( __CLASS__, 'flag_not_you' ), 20, 2 );
 		add_action( 'wp_footer', array( __CLASS__, 'print_not_you' ) );
@@ -41,6 +44,43 @@ class Lifecycle {
 	 */
 	public static function no_visitor_prompt( $enabled, $form ) {
 		return Plugin::is_enabled( (int) rgar( $form, 'id' ) ) ? false : $enabled;
+	}
+
+	/**
+	 * Stops a browser from saving into a draft it has no right to.
+	 *
+	 * "Disable Sharing Drafts" only blocks opening a draft by its token. A save that names an existing
+	 * token is still written to that draft, and Advanced Save & Continue then adds the token to the
+	 * saving browser, which can open the draft from then on. So a save to a draft that already has a
+	 * resume email, from a browser that does not hold it, is detached from that draft here: Gravity
+	 * Forms starts a new draft for a normal save, and a background auto-save is dropped.
+	 *
+	 * A browser holds a draft when it created it or came in through the sign-in link.
+	 *
+	 * @param array $form
+	 *
+	 * @return array Unchanged.
+	 */
+	public static function guard_draft_token( $form ) {
+		$form_id = (int) rgar( $form, 'id' );
+		$token   = sanitize_key( (string) rgpost( 'gform_resume_token' ) );
+
+		if ( '' === $token || ! Plugin::is_enabled( $form_id ) || ! Gpasc::available() ) {
+			return $form;
+		}
+
+		if ( Gpasc::browser_has_token( $token ) || current_user_can( 'gravityforms_edit_entries' ) ) {
+			return $form;
+		}
+
+		if ( ! Store::token_is_claimed( $form_id, $token ) ) {
+			return $form;
+		}
+
+		$_POST['gform_resume_token'] = '';
+		Plugin::log( "Blocked a save to draft {$token} from a browser that does not hold it." );
+
+		return $form;
 	}
 
 	/**

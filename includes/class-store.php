@@ -90,6 +90,19 @@ class Store {
 	}
 
 	/**
+	 * Whether anyone has been sent a resume email for this draft.
+	 *
+	 * @return bool
+	 */
+	public static function token_is_claimed( $form_id, $resume_token ) {
+		global $wpdb;
+
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare( 'SELECT 1 FROM %i WHERE form_id = %d AND resume_token = %s LIMIT 1', self::table(), $form_id, $resume_token )
+		);
+	}
+
+	/**
 	 * Inserts an active row with a new resume key.
 	 *
 	 * @return array{id:int, key:string}|null Null if the row already exists or the insert failed.

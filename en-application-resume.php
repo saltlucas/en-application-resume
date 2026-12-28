@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       EN Application Resume
  * Description:       Emails applicants a resume link once they pass the email question on configured Conversational Forms, and lets them return on any device through a one-time sign-in link. Works on top of GP Advanced Save & Continue and Gravity Forms Zero Spam.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Educated Nannies
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EN_RESUME_VERSION', '0.1.2' );
+define( 'EN_RESUME_VERSION', '0.1.3' );
 define( 'EN_RESUME_FILE', __FILE__ );
 define( 'EN_RESUME_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EN_RESUME_URL', plugin_dir_url( __FILE__ ) );
